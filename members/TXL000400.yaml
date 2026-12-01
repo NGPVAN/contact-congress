@@ -3,11 +3,11 @@ contact_form:
   method: post
   action: ""
   steps:
-    - visit: "https://senate.texas.gov/memberform.php?auth=%2FsT%2BRcoDt1FVvpBT2kIJW154WtGLm3hj64UZa1HMaYg6XzpfOqFJmS7rIUoCSNCjjrI1OzsgM0PFTa1QBmPmXlb2OGA8lzOaOnw6fDrwcc28w%2FtqyTRCH%2Fbd5G1Z"
+    - visit: "https://senate.texas.gov/member.php?d=28"
     - find:
-        - selector: "#mem_rcol_top p a"
+        - selector: "a[href^='memberform.php']"
     - click_on:
-        - selector: "#mem_rcol_top p a"
+        - selector: "a[href^='memberform.php']"
     - fill_in:
         - name: email
           selector: "#sender"
@@ -66,11 +66,15 @@ contact_form:
           selectors: [ "#subject"]
           commands: [ "elements[0].value = elements[0].value.length > 50 ? elements[0].value.substring(0,47) + '...' : elements[0].value" ]
           required: true
+    - javascript: 
+        - selector: ["button.sform-send"] 
+          commands: ["document.querySelector('button.sform-send')?.scrollIntoView({block:'center'});"]
+          required: true
     - click_on:
         - value: Send Message
-          selector: input[type='submit'][value='SEND MESSAGE']
+          selector: "button.sform-send"
   success:
     headers:
       status: 200
     body:
-      contains: "The information you supplied was reported as having been successfully delivered"
+      contains: "Thank you"

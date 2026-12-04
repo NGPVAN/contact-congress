@@ -1,0 +1,176 @@
+# US Senator Ron Wyden
+bioguide: W000779
+contact_form:
+  method: post
+  driver: chrome
+  steps:
+    - visit: "https://www.wyden.senate.gov/contact/email-ron"
+    - wait:
+        - value: 6
+    - javascript:
+        - commands:
+            - "if (!document.querySelector('#contactdropdown')) { window.location.reload(); }"
+    - wait:
+        - value: 6
+    - find:
+        - selector: "div.opinion a.huge-btn"
+    - click_on:
+        - value: Share Your Opinion On Legislation
+          selector: "div.opinion a.huge-btn"
+    - find:
+        - selector: "#input-67423504-9AAC-EB15-51B1-3DF559E135D4"
+    - fill_in:
+        - name: First name
+          selector: "#input-67423504-9AAC-EB15-51B1-3DF559E135D4"
+          value: $NAME_FIRST
+          required: true
+        - name: Last name
+          selector: "#input-67423519-DD68-8D83-92BB-023E9CDE7E25"
+          value: $NAME_LAST
+          required: true
+        - name: Street
+          selector: "#input-674731A9-DC93-F057-3129-DDFC402FFCF6"
+          value: $ADDRESS_STREET
+          required: true
+        - name: Street2
+          selector: "#input-67473215-DFDC-3E56-5689-D72B183E426E"
+          value: $ADDRESS_STREET_2
+          required: false
+        - name: City
+          selector: "#input-67473231-0058-AF90-5FA2-9D4977FFAE08"
+          value: $ADDRESS_CITY
+          required: true
+        - name: zip
+          selector: "#input-67473264-EF36-677B-E5BD-177CC730BF76"
+          value: $ADDRESS_ZIP5
+          required: true
+        - name: email
+          selector: "#email"
+          value: $EMAIL
+          required: true
+        - name: verify email
+          selector: "#input-674B2464-04AE-529C-EF20-DA82FEC8CAFC"
+          value: $EMAIL
+          required: true
+        - name: phone
+          selector: "#input-674C04D0-0622-BF1E-6BED-994E3BDE74CF"
+          value: $PHONE
+          required: true
+        - name: Message
+          selector: "#input-6772B6F9-DC60-985A-DA90-CE9C6D99704B"
+          value: $MESSAGE
+          required: true
+    - javascript:
+        - name: Message
+          selectors: ["#input-6772B6F9-DC60-985A-DA90-CE9C6D99704B"]
+          values: ["$MESSAGE"]
+          commands:
+            [
+              "for(var i = 0; i < elements.length; i++) { elements[i].value = values[i].replace(/\\b(set forth in the bill)\\b/ig,'').replace(/(%2[0C])/g, '').replace(/(;)/g,'').replace(/(—)/g,'').replace(/(%2d)/g,'');}",
+            ]
+          required: true
+    - select:
+        - name: prefix
+          selector: "#input-674234EB-FE2E-E1D2-DA0B-544DB1E29219"
+          value: $NAME_PREFIX
+          required: true
+          options:
+            Mr.: Mr.
+            Mrs.: Mrs
+            Ms.: Ms.
+            Miss: Miss
+            Mx.: Mx
+            Mr. and Mrs.: Mr. and Mrs.
+            Mr. and Mr.: Mr. and Mr.
+            Mrs. and Mrs: Mrs. and Mrs.
+            Dean: Dean
+            Dr.: Dr.
+            Dr. and Dr.: Dr. and Dr.
+            Dr. and Mrs.: Dr. and Mrs.
+            Professor: Professor
+            The Honorable: The Honorable
+        - name: state
+          selector: "#input-6747324E-C28F-D257-CFFE-17127E54003B"
+          value: $ADDRESS_STATE_POSTAL_ABBREV
+          required: true
+          options:
+            OR: OR
+        - name: Topic
+          selector: "#contactdropdown"
+          value: $TOPIC
+          required: true
+          options:
+            Afghanistan: Afghanistan
+            Agriculture: Agriculture
+            Animal Welfare: Animal Welfare
+            Arts & Humanities: Arts & Humanities
+            Banking Issues: Banking Issues
+            Budget (Federal): Budget (Federal)
+            Budget (Defense): Budget (Defense)
+            Civil Rights: Civil Rights
+            Climate Change: Climate Change
+            Consumer Financial Protections: Consumer Financial Protections
+            County Payments: County Payments
+            Defense: Defense
+            Drug reform: Drug reform
+            Economy—Job Creation: Economy—Job Creation
+            Education: Education
+            Elections: Elections
+            Energy: Energy
+            Environment: Environment
+            FDA: FDA
+            Foreign Affairs: Foreign Affairs
+            Gas Prices: Gas Prices
+            Government reform: Government reform
+            Guns: Guns
+            Health Care: Health Care
+            Help with a Federal Agency: Help with a Federal Agency
+            Housing: Housing
+            Human Services: Human Services
+            Hunger: Hunger
+            Immigration: Immigration
+            Intelligence: Intelligence
+            Internet, Technology, Broadband: Internet, Technology, Broadband
+            Judicial Nominations: Judicial Nominations
+            Labor: Labor
+            LGBTQ+: LGBTQ+
+            Medicare/ Medicaid: Medicare/ Medicaid
+            Native American Issues: Native American Issues
+            Natural Resources: Natural Resources
+            Outsourcing: Outsourcing
+            Pensions (Federal): Pensions (Federal)
+            Pension (Military): Pension (Military)
+            Postal Service: Postal Service
+            Prescription Drugs: Prescription Drugs
+            Reproductive Rights/ Family Planning: Reproductive Rights/ Family Planning
+            Science: Science
+            Senior Issues: Senior Issues
+            Small Business: Small Business
+            Social Security: Social Security
+            Trade: Trade
+            Taxes: Taxes
+            Transportation: Transportation
+            TSA: TSA
+            Unemployment Issues: Unemployment Issues
+            Veterans’ Affairs: Veterans’ Affairs
+            Voting Rights: Voting Rights
+            Other: Other
+            Comments about my website: Comments about my website
+            Tour Request: Tour Request
+            Academy Nomination: Academy Nomination
+            Autographed Photo Request: Autographed Photo Request
+    - javascript:
+        - commands:
+            - "document.querySelector('form[id=\"6736F284-C3FC-B7B0-5BB3-88AE6F30B3C4\"] input[type=\"submit\"]').scrollIntoView({block:'center'});"
+    - wait:
+        - value: 2
+    - click_on:
+        - value: Submit
+          selector: "form[id='6736F284-C3FC-B7B0-5BB3-88AE6F30B3C4'] input[type='submit']"
+    - wait:
+        - value: 5
+  success:
+    headers:
+      status: 200
+    body:
+      contains: "Thank You"

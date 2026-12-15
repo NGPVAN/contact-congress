@@ -6,63 +6,53 @@ contact_form:
   steps:
     - visit: "https://www.wyden.senate.gov/contact/email-ron"
     - wait:
-        - value: 6
-    - javascript:
-        - commands:
-            - "if (!document.querySelector('#contactdropdown')) { window.location.reload(); }"
-    - wait:
-        - value: 6
+        - value: 2
     - find:
-        - selector: "div.opinion a.huge-btn"
-    - click_on:
-        - value: Share Your Opinion On Legislation
-          selector: "div.opinion a.huge-btn"
-    - find:
-        - selector: "#input-67423504-9AAC-EB15-51B1-3DF559E135D4"
+        - selector: "#input_1_3"
     - fill_in:
         - name: First name
-          selector: "#input-67423504-9AAC-EB15-51B1-3DF559E135D4"
+          selector: "#input_1_3"
           value: $NAME_FIRST
           required: true
         - name: Last name
-          selector: "#input-67423519-DD68-8D83-92BB-023E9CDE7E25"
+          selector: "#input_1_4"
           value: $NAME_LAST
           required: true
         - name: Street
-          selector: "#input-674731A9-DC93-F057-3129-DDFC402FFCF6"
+          selector: "#input_1_6_1"
           value: $ADDRESS_STREET
           required: true
         - name: Street2
-          selector: "#input-67473215-DFDC-3E56-5689-D72B183E426E"
+          selector: "#input_1_6_2"
           value: $ADDRESS_STREET_2
           required: false
         - name: City
-          selector: "#input-67473231-0058-AF90-5FA2-9D4977FFAE08"
+          selector: "#input_1_6_3"
           value: $ADDRESS_CITY
           required: true
         - name: zip
-          selector: "#input-67473264-EF36-677B-E5BD-177CC730BF76"
+          selector: "#input_1_6_5"
           value: $ADDRESS_ZIP5
           required: true
         - name: email
-          selector: "#email"
+          selector: "#input_1_7"
           value: $EMAIL
           required: true
         - name: verify email
-          selector: "#input-674B2464-04AE-529C-EF20-DA82FEC8CAFC"
+          selector: "#input_1_7_2"
           value: $EMAIL
           required: true
         - name: phone
-          selector: "#input-674C04D0-0622-BF1E-6BED-994E3BDE74CF"
+          selector: "#input_1_8"
           value: $PHONE
           required: true
         - name: Message
-          selector: "#input-6772B6F9-DC60-985A-DA90-CE9C6D99704B"
+          selector: "#input_1_13"
           value: $MESSAGE
           required: true
     - javascript:
         - name: Message
-          selectors: ["#input-6772B6F9-DC60-985A-DA90-CE9C6D99704B"]
+          selectors: ["#input_1_13"]
           values: ["$MESSAGE"]
           commands:
             [
@@ -71,7 +61,7 @@ contact_form:
           required: true
     - select:
         - name: prefix
-          selector: "#input-674234EB-FE2E-E1D2-DA0B-544DB1E29219"
+          selector: "#input_1_2"
           value: $NAME_PREFIX
           required: true
           options:
@@ -90,13 +80,13 @@ contact_form:
             Professor: Professor
             The Honorable: The Honorable
         - name: state
-          selector: "#input-6747324E-C28F-D257-CFFE-17127E54003B"
+          selector: "#input_1_6_4"
           value: $ADDRESS_STATE_POSTAL_ABBREV
           required: true
           options:
-            OR: OR
+            Oregon: Oregon 
         - name: Topic
-          selector: "#contactdropdown"
+          selector: "#input_1_12"
           value: $TOPIC
           required: true
           options:
@@ -159,14 +149,18 @@ contact_form:
             Tour Request: Tour Request
             Academy Nomination: Academy Nomination
             Autographed Photo Request: Autographed Photo Request
-    - javascript:
-        - commands:
-            - "document.querySelector('form[id=\"6736F284-C3FC-B7B0-5BB3-88AE6F30B3C4\"] input[type=\"submit\"]').scrollIntoView({block:'center'});"
+    - javascript: 
+        - selector: ["#choice_1_14_1"] 
+          commands: ["document.querySelector('#choice_1_14_1').scrollIntoView({block:'center'});"]
+          required: true
     - wait:
         - value: 2
+    - click_on: 
+        - value: response checkbox
+          selector: "#choice_1_14_1"
     - click_on:
         - value: Submit
-          selector: "form[id='6736F284-C3FC-B7B0-5BB3-88AE6F30B3C4'] input[type='submit']"
+          selector: "#gform_submit_button_1"
     - wait:
         - value: 5
   success:

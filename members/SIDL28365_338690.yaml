@@ -1,0 +1,57 @@
+bioguide: SIDL28365_338690
+contact_form:
+  driver: chrome
+  steps:
+    - visit: "https://legislature.idaho.gov/legislators/3cosi7/"
+    - javascript:
+      - selectors:
+          - "#ContactButton"
+        commands:
+          - "elements[0].click()"
+    - fill_in:
+        - name: First Name
+          selector: "#input_37_1_3"
+          value: $NAME_FIRST
+          required: true
+        - name: Last Name 
+          selector: "#input_37_1_6"
+          value: $NAME_LAST 
+          required: true
+        - name: address
+          selector: "#input_37_4_1"
+          value: $ADDRESS_STREET
+          required: true
+        - name: address 2 
+          selector: "#input_37_4_2"
+          value: $ADDRESS_STREET_2
+          required: false
+        - name: city 
+          selector: "#input_37_4_3"   
+          value: $ADDRESS_CITY
+          required: true
+        - name: state
+          selector: "#input_37_4_4"
+          value: $ADDRESS_STATE_FULL
+          required: true
+        - name: phone
+          selector: "#input_37_10"
+          value: $PHONE
+          required: false
+        - name: email 
+          selector: "#input_37_11"
+          value: $EMAIL
+          required: true
+        - name: subject 
+          selector: "#input_37_9"
+          value: $SUBJECT
+          required: false
+        - name: message
+          selector: "#input_37_8"
+          value: $MESSAGE 
+          required: false  
+    - click_on:
+        - value: Submit
+          selector: "#gform_submit_button_37"
+  success:
+    body:
+      contains: "Thanks"
